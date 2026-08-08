@@ -10,7 +10,8 @@ import values
 https://github.com/jdberry/tag
 """
 
-bin = "/usr/local/bin/tag"
+_tag_bin_paths = ("/usr/local/bin/tag", "/opt/homebrew/bin/tag")
+bin = next((p for p in _tag_bin_paths if os.path.exists(p)), _tag_bin_paths[0])
 
 
 def _string(value):
